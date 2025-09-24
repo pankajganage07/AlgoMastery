@@ -14,6 +14,7 @@ Returns:
     int: Total units of trapped water
 """
 
+
 def trapping_rain_water(height: list[int]) -> int:
     """
     Trapping Rain Water.
@@ -24,5 +25,26 @@ def trapping_rain_water(height: list[int]) -> int:
     Returns:
         int: Total units of trapped water
     """
-    # TODO: implement
-    pass
+    # ==== 1. Approach using Extra space ======
+    # get max left for each element in array
+    max_left = []
+    maxi = 0
+    for i in range(len(height)):
+        max_left.append(maxi)
+        maxi = max(maxi, height[i])
+
+    # get max right for each element in array
+    max_right = []
+    maxi = 0
+    for i in range(len(height) - 1, -1, -1):
+        max_right.append(maxi)
+        maxi = max(maxi, height[i])
+    max_right.reverse()
+
+    # process max_left and max_right to find trapped water
+    ans = 0
+    for i in range(len(height)):
+        curr = min(max_left[i], max_right[i]) - height[i]
+        if curr > 0:
+            ans += curr
+    return ans

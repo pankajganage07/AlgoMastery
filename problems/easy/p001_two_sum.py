@@ -28,5 +28,11 @@ def two_sum(nums: list[int], target: int) -> list[int]:
     Returns:
         list[int]: Indices of the two numbers
     """
-    # TODO: implement
-    pass
+    #approach using extra space
+    mapping = {}
+    for i in range(len(nums)):
+        req = target - nums[i]
+        if req in mapping:
+            return [mapping[req], i]
+        mapping[nums[i]] = i
+    return [-1,-1]
