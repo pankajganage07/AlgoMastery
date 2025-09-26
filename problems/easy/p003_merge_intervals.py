@@ -14,6 +14,7 @@ Returns:
     list[list[int]]: Merged intervals
 """
 
+
 def merge_intervals(intervals: list[list[int]]) -> list[list[int]]:
     """
     Merge Intervals.
@@ -24,5 +25,14 @@ def merge_intervals(intervals: list[list[int]]) -> list[list[int]]:
     Returns:
         list[list[int]]: Merged intervals
     """
-    # TODO: implement
-    pass
+    ans = []
+    intervals.sort()
+    ans.append(intervals[0])
+    for i in range(1, len(intervals)):
+        if ans[-1][1] > intervals[i][0]:
+            # combine them
+            ans[-1][1] = max(ans[-1][1], intervals[i][1])
+        else:
+            # add interval to ans, as it dosent overlap
+            ans.append(intervals[i])
+    return ans
