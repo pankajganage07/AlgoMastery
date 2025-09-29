@@ -26,5 +26,17 @@ def rotate_array(nums: list[int], k: int) -> list[int]:
     Returns:
         list[int]: Rotated array
     """
-    # TODO: implement
-    pass
+    # # ==== Approach using Extra space ==== #
+    # n = len(nums)
+    # ans = [1] * len(nums)
+    # for i in range(len(nums)):
+    #     ans[(i+k)%n] = nums[i]
+    # return ans
+
+    # ==== Approach without using Extra space ==== #
+    n = len(nums)
+    k = k%n
+    nums = nums[::-1]
+    nums[0:k] = nums[0:k][::-1]
+    nums[k:] = nums[k:][::-1]
+    return nums

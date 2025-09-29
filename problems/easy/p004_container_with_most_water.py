@@ -14,6 +14,7 @@ Returns:
     int: Maximum area of water container
 """
 
+
 def container_with_most_water(height: list[int]) -> int:
     """
     Container With Most Water.
@@ -24,5 +25,14 @@ def container_with_most_water(height: list[int]) -> int:
     Returns:
         int: Maximum area of water container
     """
-    # TODO: implement
-    pass
+    ans = 0
+    i = 0
+    j = len(height) - 1
+    while i < j:
+        temp = min(height[i], height[j]) * (j - i)
+        ans = max(ans, temp)
+        if height[i] < height[j]:
+            i += 1
+        else:
+            j -= 1
+    return ans

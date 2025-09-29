@@ -14,6 +14,7 @@ Returns:
     list[int]: Product of array except self
 """
 
+
 def product_of_array_except_self(nums: list[int]) -> list[int]:
     """
     Product of Array Except Self.
@@ -24,5 +25,13 @@ def product_of_array_except_self(nums: list[int]) -> list[int]:
     Returns:
         list[int]: Product of array except self
     """
-    # TODO: implement
-    pass
+    ans = [1] * len(nums)
+    prefix = 1
+    for i in range(len(nums)):
+        ans[i] = prefix
+        prefix *= nums[i]
+    postfix = 1
+    for i in range(len(nums) - 1, -1, -1):
+        ans[i] = ans[i] * postfix
+        postfix = postfix * nums[i]
+    return ans
