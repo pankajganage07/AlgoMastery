@@ -23,4 +23,33 @@ def three_sum(nums: list[int]) -> list[list[int]]:
     Returns:
         list[list[int]]: List of triplets that sum to zero
     """
-    pass
+    nums.sort()
+    ans = []
+    for x in range(len(nums)):
+        # skip duplicate first elements
+        if x > 0 and nums[x] == nums[x-1]:
+            continue
+
+        req = -nums[x]
+        i, j = x+1, len(nums)-1
+
+        while(i<j):
+            sumi = nums[i] + nums[j]
+            if sumi < req:
+                # try and increase the sumi
+                i += 1
+            elif sumi > req:
+                # try and reduce the sumi
+                j -= 1
+            else:
+                temp = [nums[x], nums[i], nums[j]]
+                ans.append(temp)
+                i+=1
+                j-=1
+
+                # skip duplicated for i and j
+                while i<j and nums[i] == nums[i-1]:
+                    i+=1
+                while i<j and nums[j] == nums[j+1]:
+                    j-=1
+    return ans

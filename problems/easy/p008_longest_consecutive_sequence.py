@@ -13,6 +13,7 @@ Returns:
     int: Length of the longest consecutive sequence
 """
 
+
 def longest_consecutive_sequence(nums: list[int]) -> int:
     """
     Longest Consecutive Sequence.
@@ -23,4 +24,12 @@ def longest_consecutive_sequence(nums: list[int]) -> int:
     Returns:
         int: Length of the longest consecutive sequence
     """
-    pass
+    numsSet = set(nums)
+    longest = 0
+    for start in numsSet:
+        if start - 1 not in numsSet:
+            length = 0
+            while (start + length) in numsSet:
+                length += 1
+                longest = max(longest, length)
+    return longest

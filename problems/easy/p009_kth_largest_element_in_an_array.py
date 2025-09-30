@@ -14,6 +14,7 @@ Args:
 Returns:
     int: The kth largest element
 """
+import heapq
 
 def kth_largest_element_in_an_array(nums: list[int], k: int) -> int:
     """
@@ -26,5 +27,13 @@ def kth_largest_element_in_an_array(nums: list[int], k: int) -> int:
     Returns:
         int: The kth largest element
     """
-    # TODO: implement
-    pass
+    heap = []
+    heapq.heapify(heap)
+    for i in range(k):
+        heapq.heappush(heap, nums[i])
+    for i in range(k, len(nums)):
+        if nums[i] > heap[0]:
+            # pop and add element to heap
+            heapq.heappop(heap)
+            heapq.heappush(heap,nums[i])
+    return heap[0]
