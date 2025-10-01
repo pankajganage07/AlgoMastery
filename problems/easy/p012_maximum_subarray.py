@@ -12,7 +12,7 @@ Args:
 Returns:
     int: Maximum subarray sum
 """
-
+import sys
 def maximum_subarray(nums: list[int]) -> int:
     """
     Maximum Subarray.
@@ -23,4 +23,12 @@ def maximum_subarray(nums: list[int]) -> int:
     Returns:
         int: Maximum subarray sum
     """
-    pass
+    # solved using kadanes algorithm
+    maxi = -sys.maxsize
+    sumi = 0
+    for num in nums:
+        sumi += num
+        maxi = max(sumi, maxi)
+        if sumi < 0:
+            sumi = 0
+    return maxi

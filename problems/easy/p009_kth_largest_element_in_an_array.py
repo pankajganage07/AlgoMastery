@@ -35,5 +35,5 @@ def kth_largest_element_in_an_array(nums: list[int], k: int) -> int:
         if nums[i] > heap[0]:
             # pop and add element to heap
             heapq.heappop(heap)
-            heapq.heappush(heap,nums[i])
+            heapq.heappush(heap, nums[i])
     return heap[0]
