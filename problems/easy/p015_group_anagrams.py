@@ -12,6 +12,7 @@ Args:
 Returns:
     list[list[str]]: Grouped anagrams
 """
+from collections import defaultdict
 
 def group_anagrams(strs: list[str]) -> list[list[str]]:
     """
@@ -23,4 +24,8 @@ def group_anagrams(strs: list[str]) -> list[list[str]]:
     Returns:
         list[list[str]]: Grouped anagrams
     """
-    pass
+    mapping = defaultdict(list)
+    for ele in strs:
+        key = tuple(sorted(ele))
+        mapping[key].append(ele)
+    return list(mapping.values())

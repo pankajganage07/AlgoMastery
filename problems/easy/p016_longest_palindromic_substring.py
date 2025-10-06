@@ -24,4 +24,24 @@ def longest_palindromic_substring(s: str) -> str:
     Returns:
         str: Longest palindromic substring
     """
-    pass
+    res = ""
+    res_len = 0
+    for i in range(len(s)):
+        # odd case
+        l, r = i, i
+        while l >= 0 and r < len(s) and s[l] == s[r]:
+            if res_len < r-l+1:
+                res = s[l:r+1]
+                res_len = r-l+1
+            l -= 1
+            r += 1
+        
+        # even case
+        l, r = i, i+1
+        while l >= 0 and r < len(s) and s[l] == s[r]:
+            if res_len < r-l+1:
+                res = s[l:r+1]
+                res_len = r-l+1
+            l -= 1
+            r += 1
+    return res

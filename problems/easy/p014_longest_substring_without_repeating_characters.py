@@ -24,4 +24,14 @@ def longest_substring_without_repeating_characters(s: str) -> int:
     Returns:
         int: Length of longest substring without repeating characters
     """
-    pass
+    last_seen = {}
+    left = 0
+    best = 0
+    for i, ch in enumerate(s):
+        if ch in last_seen and last_seen[ch] >= left:
+            left = last_seen[ch] + 1
+        last_seen[ch] = i
+        #window length
+        if i-left+1 > best:
+            best = i-left+1
+    return best
