@@ -14,7 +14,7 @@ Args:
 Returns:
     bool: True if t is an anagram of s, False otherwise
 """
-
+from collections import Counter
 def valid_anagram(s: str, t: str) -> bool:
     """
     Valid Anagram.
@@ -26,4 +26,6 @@ def valid_anagram(s: str, t: str) -> bool:
     Returns:
         bool: True if t is an anagram of s, False otherwise
     """
-    pass
+    if len(s) != len(t):
+        return False
+    return Counter(s) == Counter(t)
