@@ -12,8 +12,9 @@ Args:
 Returns:
     str: The decoded string
 """
-
+i = 0
 def decode_string(s: str) -> str:
+    global i
     """
     Decode String.
 
@@ -23,4 +24,22 @@ def decode_string(s: str) -> str:
     Returns:
         str: The decoded string
     """
-    pass
+    res, num = "", 0
+    while i < len(s):
+        c = s[i]
+        if c.isdigit():
+            num = num * 10 + int(c)
+            i += 1
+        elif c == '[':
+            i += 1
+            inner = decode_string(s)
+            res += inner * num
+            num = 0
+        elif c == ']':
+            i += 1
+            return res
+        else:
+            res += c
+            i += 1
+    return res
+
