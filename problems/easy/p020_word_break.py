@@ -27,4 +27,24 @@ def word_break(s: str, word_dict: list[str]) -> bool:
     Returns:
         bool: True if s can be segmented, False otherwise
     """
-    pass
+    word_set = set(word_dict)
+    n = len(s)
+    memo = {}
+
+    def dfs(start):
+        if start == n:
+            return True
+
+        if start in memo:
+            return memo[start]
+        
+        # try every possibe combination
+        for end in range(start+1, n+1):
+            #if prefix is a word and suffix can be segmented, return True
+            if s[start:end] in word_set and dfs(end):
+                memo[start] = True
+                return True
+        memo[start] = False
+        return False
+
+    return dfs(0)
