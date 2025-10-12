@@ -23,4 +23,35 @@ def letter_combinations_of_a_phone_number(digits: str) -> list[str]:
     Returns:
         list[str]: All possible letter combinations
     """
-    pass
+    if not digits:
+        return []
+    
+    mapping = {
+        '2': 'abc',
+        '3': 'def',
+        '4': 'ghi',
+        '5': 'jkl',
+        '6': 'mno',
+        '7': 'pqrs',
+        '8': 'tuv',
+        '9': 'wxyz',
+    }
+
+# ========== using backtracking ============ #
+    # def backtrack(idx, comb):
+    #     if idx == len(digits):
+    #         ans.append(comb)
+    #         return
+        
+    #     for letter in mapping[digits[idx]]:
+    #         backtrack(idx+1, comb+letter)
+    
+    # ans = []
+    # backtrack(0, "")
+    # return ans
+
+# =========== using bfs =================#
+    res = ['']
+    for dig in digits:
+        res = [prefix + ch for prefix in res for ch in mapping[dig]]
+    return res
