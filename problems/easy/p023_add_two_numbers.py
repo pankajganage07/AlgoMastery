@@ -25,4 +25,19 @@ def add_two_numbers(l1: list[int], l2: list[int]) -> list[int]:
     Returns:
         list[int]: The sum as a list (reverse order)
     """
-    pass
+    ans = []
+    i = j = carry = 0
+
+    while i < len(l1) or j < len(l2) or carry:
+        val = carry
+        if i<len(l1):
+            val += l1[i]
+            i += 1
+        if j<len(l2):
+            val += l2[j]
+            j += 1
+        
+        #add to ans
+        ans.append(val%10)
+        carry = val // 10
+    return ans
