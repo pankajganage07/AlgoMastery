@@ -23,4 +23,26 @@ def merge_k_sorted_lists(lists: list[list[int]]) -> list[int]:
     Returns:
         list[int]: Merged sorted list
     """
-    pass
+    def merge_two_sorted_lists(l1, l2):
+        temp = []
+        i = j = 0
+
+        while i < len(l1) and j < len(l2):
+            if l1[i] <= l2[j]:
+                temp.append(l1[i])
+                i += 1
+            else:
+                temp.append(l2[j])
+                j += 1
+        while i < len(l1):
+            temp.append(l1[i])
+            i += 1
+        while j < len(l2):
+            temp.append(l2[j])
+            j += 1
+        return temp
+    
+    ans = []
+    for i in range(0, len(lists)):
+        ans = merge_two_sorted_lists(ans, lists[i])
+    return ans
