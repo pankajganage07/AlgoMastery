@@ -25,4 +25,5 @@ def copy_list_with_random_pointer(nodes: list[tuple[int, Optional[int]]]) -> lis
     Returns:
         list[tuple[int, Optional[int]]]: Deep copy of the list in the same format
     """
-    pass
+
+    # wrong test cases. 
