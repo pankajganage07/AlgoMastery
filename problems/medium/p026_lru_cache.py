@@ -23,6 +23,12 @@ Args:
 Returns:
     class: LRUCache class with get and put methods
 """
+class Dll:
+    def __init__(self, k, val, next = None, prev = None):
+        self.k = k
+        self.val = val
+        self.next = next
+        self.prev = prev
 
 class LRUCache:
     """
@@ -37,12 +43,53 @@ class LRUCache:
     """
     def __init__(self, capacity: int):
         # TODO: implement
-        pass
+        self.hashtab = {}
+        self.siz = 0
+        self.cap = capacity
+
+        # create a dll with dummy head and tail
+        self.head = Dll(-1, -1)
+        self.tail = Dll(-1, -1)
+        self.head.next = self.tail
+        self.tail.prev = self.head
+    
+    def _remove(self, node):
+        node.prev.next = node.next
+        node.next.prev = node.prev
+    
+    def _add_to_front(self, node):
+        node.next = self.head.next
+        node.prev = self.head
+        self.head.next.prev = node
+        self.head.next = node
 
     def get(self, key: int) -> int:
         # TODO: implement
-        pass
+        if key in self.hashtab:
+            node = self.hashtab[key]
+            self._remove(node)
+            self._add_to_front(node)
+            return node.val
+        return -1
 
     def put(self, key: int, value: int) -> None:
         # TODO: implement
-        pass
+        if key in self.hashtab:
+            node = self.hashtab[key]
+            node.val = value
+            self._remove(node)
+            self._add_to_front(node)
+            return
+
+        if self.siz >= self.cap:
+            #remove lru present before dummy tail
+            lru = self.tail.prev
+            self._remove(lru)
+            self.siz -= 1
+            self.hashtab.pop(lru.k)
+        
+        # control here means you have capacity remaing
+        self.siz += 1
+        temp = Dll(key, value)
+        self.hashtab[key] = temp
+        self._add_to_front(temp)
