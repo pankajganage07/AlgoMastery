@@ -1,6 +1,6 @@
 import pytest
 
-from problems.medium.p027_lfu_cache import lfu_cache
+from problems.medium.p027_lfu_cache import LFUCache
 
 def test_lfu_cache_examples():
     pytest.skip('design/interactive problem')
