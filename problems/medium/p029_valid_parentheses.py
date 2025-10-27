@@ -12,7 +12,7 @@ Examples (0-indexed):
     valid_parentheses("(]") -> False
     valid_parentheses("([{}])") -> True
 """
-
+from collections import deque
 def valid_parentheses(s: str) -> bool:
     """
     Check if parentheses in the string are valid.
@@ -23,5 +23,15 @@ def valid_parentheses(s: str) -> bool:
     Returns:
         bool: True if the string is valid, False otherwise
     """
-    # TODO: implement
-    pass
+    stk = deque()
+    opening = {'(', '[', '{'}
+    bracket_mapping = {')':'(', ']':'[', '}':"{"}
+
+    for ch in s:
+        if ch in opening:
+            stk.append(ch)
+        else:
+            temp_ch = stk.pop() if len(stk) else '0'
+            if temp_ch != bracket_mapping[ch]:
+                return False
+    return False if len(stk) else True
