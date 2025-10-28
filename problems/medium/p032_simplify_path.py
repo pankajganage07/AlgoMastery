@@ -26,5 +26,13 @@ def simplify_path(path: str) -> str:
     Returns:
         str: Canonical simplified path
     """
-    # TODO: implement
-    pass
+    ans = []
+    for pth in path.split('/'):
+        if pth == '.' or pth == '':
+            continue
+        elif pth == '..':
+            if ans:
+                ans.pop()
+        else:
+            ans.append(pth)
+    return "/" + "/".join(ans)
