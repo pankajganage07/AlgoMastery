@@ -12,7 +12,7 @@ Example:
 
 from typing import Any, List
 
-def daily_temperatures(temperatures: List[int]) -> List[int]:
+def daily_temperatures(temp: List[int]) -> List[int]:
     """
     Compute the number of days to wait until a warmer temperature.
 
@@ -22,5 +22,12 @@ def daily_temperatures(temperatures: List[int]) -> List[int]:
     Returns:
         List[int]: List of days to wait for a warmer temperature
     """
-    # TODO: implement
-    pass
+    ans = [0]*len(temp)
+    stk = []
+
+    for i, t in enumerate(temp):
+        while stk and temp[stk[-1]] < t:
+            idx = stk.pop()
+            ans[idx] = i-idx
+        stk.append(i)
+    return ans
