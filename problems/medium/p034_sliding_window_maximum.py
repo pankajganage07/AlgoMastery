@@ -11,6 +11,7 @@ Example:
 """
 
 from typing import Any, List
+from collections import deque
 
 def sliding_window_maximum(nums: List[int], k: int) -> List[int]:
     """
@@ -23,5 +24,21 @@ def sliding_window_maximum(nums: List[int], k: int) -> List[int]:
     Returns:
         List[int]: Maximums of each sliding window
     """
-    # TODO: implement
-    pass
+    res = []
+    q = deque()
+
+    for idx, num in enumerate(nums):
+        # maintain deque in decending order
+        while q and q[-1] < num:
+            q.pop()
+        q.append(num)
+
+        # remove the element which is out of window
+        if idx >= k and nums[idx-k] == q[0]:
+            q.popleft()
+
+        # append the max of current window to result
+        if idx >= k-1:
+            res.append(q[0])
+    
+    return res
