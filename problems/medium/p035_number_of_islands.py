@@ -30,5 +30,29 @@ def number_of_islands(grid: List[List[str]]) -> int:
     Returns:
         int: Number of islands
     """
-    # TODO: implement
-    pass
+    ans = 0
+    for i in range(0, len(grid)):
+        for j in range(0, len(grid[0])):
+            if grid[i][j] == '1':
+                ans += 1
+                mark_zeros(grid,i,j)
+    return ans
+
+
+def mark_zeros(grid, i, j):
+        rows = len(grid)
+        cols = len(grid[0])
+        grid[i][j] = '0'
+
+        # top
+        if (i-1) >= 0 and grid[i-1][j] == '1':
+            mark_zeros(grid, i-1, j)
+        # right
+        if (j+1) < cols and grid[i][j+1] == '1':
+            mark_zeros(grid, i, j+1)
+        # bottom
+        if (i+1) < rows and grid[i+1][j] == '1':
+            mark_zeros(grid, i+1, j)
+        # left 
+        if (j-1) >= 0 and grid[i][j-1] == '1':
+            mark_zeros(grid, i, j-1)
