@@ -14,6 +14,7 @@ Args:
 Returns:
     bool: True if possible to finish all courses, False otherwise
 """
+from collections import defaultdict, deque
 
 def course_schedule(num_courses: int, prerequisites: list[list[int]]) -> bool:
     """
@@ -26,5 +27,25 @@ def course_schedule(num_courses: int, prerequisites: list[list[int]]) -> bool:
     Returns:
         bool: True if possible to finish all courses, False otherwise
     """
-    # TODO: implement
-    pass
+    # get adjlist representation
+    adj_list = defaultdict(list)
+    indegree = [0]* num_courses
+    for pair in prerequisites:
+        adj_list[pair[1]].append(pair[0])
+        indegree[pair[0]] += 1
+    
+    queue = deque()
+    for i in range(num_courses):
+        if indegree[i] == 0:
+            queue.append(i)
+
+    cnt = 0
+    while queue:
+        curr = queue.popleft()
+        cnt += 1
+
+        for adj in adj_list[curr]:
+            indegree[adj] -= 1
+            if indegree[adj] == 0:
+                queue.append(adj)
+    return cnt == num_courses

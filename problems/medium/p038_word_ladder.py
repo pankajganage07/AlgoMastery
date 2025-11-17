@@ -15,6 +15,7 @@ Args:
 Returns:
     int: Length of shortest transformation sequence, or 0 if impossible
 """
+from collections import defaultdict, deque
 
 def word_ladder(begin_word: str, end_word: str, word_list: list[str]) -> int:
     """
@@ -28,5 +29,28 @@ def word_ladder(begin_word: str, end_word: str, word_list: list[str]) -> int:
     Returns:
         int: Length of shortest transformation sequence, or 0 if impossible
     """
-    # TODO: implement
-    pass
+    # build adj list of patterns and the words
+    word_list.append(begin_word)
+    neighbours = defaultdict(list)
+    for word in word_list:
+        for j in range(len(word)):
+            pattern = word[:j] + "*" + word[j+1:]
+            neighbours[pattern].append(word)
+    
+    # bfs to find the ladder length
+    visited = set([begin_word])
+    q = deque([begin_word])
+    res = 1
+    while q:
+        for i in range(len(q)):
+            word = q.popleft()
+            if word == end_word:
+                return res
+            for j in range(len(word)):
+                pattern = word[:j] + "*" + word[j+1:]
+                for neigh in neighbours[pattern]:
+                    if neigh not in visited:
+                        visited.add(neigh)
+                        q.append(neigh)
+        res += 1
+    return 0

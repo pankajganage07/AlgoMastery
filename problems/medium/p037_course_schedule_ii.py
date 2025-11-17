@@ -15,6 +15,7 @@ Args:
 Returns:
     list[int]: Order to take courses, or empty list if impossible
 """
+from collections import defaultdict, deque
 
 def course_schedule_ii(num_courses: int, prerequisites: list[list[int]]) -> list[int]:
     """
@@ -27,5 +28,26 @@ def course_schedule_ii(num_courses: int, prerequisites: list[list[int]]) -> list
     Returns:
         list[int]: Order to take courses, or empty list if impossible
     """
-    # TODO: implement
-    pass
+    # get adjlist representation
+    adj_list = defaultdict(list)
+    indegree = [0]* num_courses
+    for pair in prerequisites:
+        adj_list[pair[1]].append(pair[0])
+        indegree[pair[0]] += 1
+    
+    queue = deque()
+    for i in range(num_courses):
+        if indegree[i] == 0:
+            queue.append(i)
+
+    ans = []
+    while queue:
+        curr = queue.popleft()
+        ans.append(curr)
+
+        for adj in adj_list[curr]:
+            indegree[adj] -= 1
+            if indegree[adj] == 0:
+                queue.append(adj)
+    
+    return ans if len(ans) == num_courses else []
