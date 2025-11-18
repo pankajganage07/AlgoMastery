@@ -13,7 +13,6 @@ Args:
 Returns:
     int: Maximum path sum
 """
-
 def binary_tree_maximum_path_sum(root: list[int]) -> int:
     """
     Binary Tree Maximum Path Sum.
@@ -24,5 +23,29 @@ def binary_tree_maximum_path_sum(root: list[int]) -> int:
     Returns:
         int: Maximum path sum
     """
-    # TODO: implement
-    pass
+    if not root:
+        return 0
+
+    n = len(root)
+    ans = float("-inf")
+
+    def dfs(i: int) -> int:
+        nonlocal ans
+        if i >= n or root[i] is None:
+            return 0
+
+        val = root[i]
+        left_idx = 2 * i + 1
+        right_idx = 2 * i + 2
+
+        left_gain = dfs(left_idx)
+        right_gain = dfs(right_idx)
+
+        path_through_i = val + max(0, left_gain) + max(0, right_gain)
+        ans = max(ans, path_through_i)
+
+        return val + max(0, left_gain, right_gain)
+
+    dfs(0)
+    return int(ans)
+
