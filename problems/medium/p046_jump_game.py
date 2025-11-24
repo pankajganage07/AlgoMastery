@@ -14,6 +14,7 @@ Returns:
     bool: True if you can reach the last index, False otherwise
 """
 
+
 def jump_game(nums: list[int]) -> bool:
     """
     Jump Game.
@@ -24,5 +25,16 @@ def jump_game(nums: list[int]) -> bool:
     Returns:
         bool: True if you can reach the last index, False otherwise
     """
-    # TODO: implement
-    pass
+    # solution using tablulation
+    n = len(nums)
+    dp = [False] * n
+    dp[-1] = True
+
+    for i in range(n - 1, -1, -1):
+        max_jumps = nums[i]
+
+        for j in range(1, max_jumps + 1):
+            if i + j < n and dp[i + j]:
+                dp[i] = True
+                break
+    return dp[0]
