@@ -27,5 +27,23 @@ def word_break_dp(s: str, word_dict: list[str]) -> bool:
     Returns:
         bool: True if s can be segmented, False otherwise
     """
-    # TODO: implement
-    pass
+    memo = {}
+        
+    def utility(s, wordDict):
+        nonlocal memo
+
+        if not s:
+            return True
+        
+        if s in memo:
+            return memo[s]
+        
+        for i in range(0, len(s)):
+            temp = s[0:i+1]
+            if temp in wordDict and utility(s[i+1:], wordDict):
+                memo[s] = True
+                return True
+        memo[s] = False
+        return False
+    
+    return utility(s, word_dict)

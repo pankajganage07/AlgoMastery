@@ -24,5 +24,10 @@ def maximum_subarray_dp(nums: list[int]) -> int:
     Returns:
         int: Maximum subarray sum
     """
-    # TODO: implement
-    pass
+    sumi = 0
+    maxiSum = float('-inf')
+    for i in range(0, len(nums)):
+        sumi += nums[i]
+        maxiSum = max(sumi, maxiSum)
+        if(sumi < 0): sumi = 0
+    return maxiSum
