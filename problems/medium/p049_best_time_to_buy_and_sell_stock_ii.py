@@ -14,6 +14,7 @@ Returns:
     int: Maximum profit
 """
 
+
 def best_time_to_buy_and_sell_stock_ii(prices: list[int]) -> int:
     """
     Best Time to Buy and Sell Stock II.
@@ -24,5 +25,10 @@ def best_time_to_buy_and_sell_stock_ii(prices: list[int]) -> int:
     Returns:
         int: Maximum profit
     """
-    # TODO: implement
-    pass
+    ans = 0
+    buy_price = prices[0]
+    for curr_price in prices:
+        if curr_price > buy_price:
+            ans += curr_price - buy_price
+        buy_price = curr_price
+    return ans

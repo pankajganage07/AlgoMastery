@@ -18,6 +18,7 @@ Returns:
     int: Minimum number of candies required
 """
 
+
 def candy(ratings: list[int]) -> int:
     """
     Candy.
@@ -28,5 +29,16 @@ def candy(ratings: list[int]) -> int:
     Returns:
         int: Minimum number of candies required
     """
-    # TODO: implement
-    pass
+    ans = [1] * len(ratings)
+
+    # left to right pass
+    for i in range(1, len(ratings)):
+        if ratings[i] > ratings[i - 1]:
+            ans[i] = ans[i - 1] + 1
+
+    # right to left pass
+    for i in range(len(ratings) - 2, -1, -1):
+        if ratings[i] > ratings[i + 1]:
+            ans[i] = max(ans[i], ans[i + 1] + 1)
+
+    return sum(ans)
