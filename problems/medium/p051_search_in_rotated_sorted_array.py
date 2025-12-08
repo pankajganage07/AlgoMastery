@@ -23,6 +23,7 @@ Returns:
     int: Index of target in nums, or -1 if not found
 """
 
+
 def search_in_rotated_sorted_array(nums: list[int], target: int) -> int:
     """
     Search in Rotated Sorted Array.
@@ -34,6 +35,27 @@ def search_in_rotated_sorted_array(nums: list[int], target: int) -> int:
     Returns:
         int: Index of target in nums, or -1 if not found
     """
-    # TODO: implement
-    pass
+    left = 0
+    right = len(nums) - 1
 
+    while left <= right:
+        mid = (left + right) // 2
+
+        if nums[mid] == target:
+            return mid
+        # if left part is sorted
+        elif nums[left] <= nums[mid]:
+            # if target lies within sorted part
+            if target >= nums[left] and target < nums[mid]:
+                right = mid - 1
+            # it dosent lie within sorted part
+            else:
+                left = mid + 1
+        # then rigth part is sorted
+        else:
+            # if target lies within sorted part
+            if target >= nums[mid] and target <= nums[right]:
+                left = mid + 1
+            else:
+                right = mid - 1
+    return -1
