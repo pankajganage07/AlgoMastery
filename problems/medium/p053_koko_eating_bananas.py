@@ -23,6 +23,9 @@ Returns:
     int: Minimum eating speed k
 """
 
+from math import ceil
+
+
 def koko_eating_bananas(piles: list[int], h: int) -> int:
     """
     Koko Eating Bananas.
@@ -34,6 +37,29 @@ def koko_eating_bananas(piles: list[int], h: int) -> int:
     Returns:
         int: Minimum eating speed k
     """
-    # TODO: implement
-    pass
 
+    # helper function
+    def hrs_req(k):
+        total_hrs_req = 0
+        for bananas in piles:
+            total_hrs_req = total_hrs_req + ceil(bananas / k)
+        return total_hrs_req
+
+    # ========= Binary Search ========= #
+    # =========== will need to do it left biased ========== #
+    left = 1
+    # get max value for binary search
+    right = max(piles)
+    while left <= right:
+        k = (left + right) // 2
+        total_hrs_req = hrs_req(k)
+
+        if total_hrs_req <= h:
+            # will need to increase total_hrs_req
+            # ie will need to decrease k
+            right = k - 1
+        else:
+            # will need to decrease total_hrs_req
+            # ie will need to increase k
+            left = k + 1
+    return left

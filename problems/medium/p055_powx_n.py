@@ -23,6 +23,7 @@ Returns:
     float: x raised to the power n
 """
 
+
 def powx_n(x: float, n: int) -> float:
     """
     Pow(x, n).
@@ -34,6 +35,24 @@ def powx_n(x: float, n: int) -> float:
     Returns:
         float: x raised to the power n
     """
-    # TODO: implement
-    pass
+    if n < 0:
+        new_n = -1 * n
+    else:
+        new_n = n
 
+    def util(x, n):
+        if n == 0:
+            return 1
+        if n % 2 == 0:
+            ans = util(x * x, n / 2)
+        else:
+            ans = util(x * x, n // 2)
+            ans = ans * x
+        return ans
+
+    ans = util(x, new_n)
+
+    if n < 0:
+        return 1 / ans
+    else:
+        return ans

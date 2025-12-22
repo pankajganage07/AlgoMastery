@@ -18,6 +18,7 @@ Returns:
     list[list[int]]: All possible subsets
 """
 
+
 def subsets(nums: list[int]) -> list[list[int]]:
     """
     Subsets.
@@ -28,6 +29,22 @@ def subsets(nums: list[int]) -> list[list[int]]:
     Returns:
         list[list[int]]: All possible subsets
     """
-    # TODO: implement
-    pass
+    result = []
 
+    def subsets_utility(curr_idx, temp_set):
+        # base condition
+        if curr_idx == len(nums):
+            result.append(temp_set[:])
+            return
+
+        # exclude the curr element
+        subsets_utility(curr_idx + 1, temp_set)
+        # include the curr element
+        temp_set.append(nums[curr_idx])
+        subsets_utility(curr_idx + 1, temp_set)
+        temp_set.pop()
+
+    temp_set = []
+    subsets_utility(0, temp_set)
+
+    return result

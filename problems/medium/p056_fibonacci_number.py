@@ -22,6 +22,7 @@ Returns:
     int: Fibonacci number at index n
 """
 
+
 def fibonacci_number(n: int) -> int:
     """
     Fibonacci Number.
@@ -32,6 +33,10 @@ def fibonacci_number(n: int) -> int:
     Returns:
         int: Fibonacci number at index n
     """
-    # TODO: implement
-    pass
+    if n <= 1:
+        return n
 
+    prev2, prev1 = 0, 1
+    for _ in range(2, n + 1):
+        prev2, prev1 = prev1, prev2 + prev1
+    return prev1
