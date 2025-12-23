@@ -18,6 +18,7 @@ Returns:
     int: Number of distinct ways to climb to the top
 """
 
+
 def climbing_stairs(n: int) -> int:
     """
     Climbing Stairs.
@@ -28,6 +29,9 @@ def climbing_stairs(n: int) -> int:
     Returns:
         int: Number of distinct ways to climb to the top
     """
-    # TODO: implement
-    pass
-
+    if n < 3:
+        return n
+    prev2, prev1 = 1, 2
+    for _ in range(3, n + 1):
+        prev2, prev1 = prev1, prev1 + prev2
+    return prev1

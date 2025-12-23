@@ -18,6 +18,7 @@ Returns:
     list[int]: Inorder traversal of node values
 """
 
+
 def binary_tree_inorder_traversal(root: list[int]) -> list[int]:
     """
     Binary Tree Inorder Traversal.
@@ -28,6 +29,14 @@ def binary_tree_inorder_traversal(root: list[int]) -> list[int]:
     Returns:
         list[int]: Inorder traversal of node values
     """
-    # TODO: implement
-    pass
+    ans = []
 
+    def dfs(root):
+        if not root:
+            return
+        dfs(root.left)
+        ans.append(root.val)
+        dfs(root.right)
+
+    dfs(root)
+    return ans
