@@ -21,6 +21,7 @@ Returns:
     bool: True if the tree is a valid BST, False otherwise
 """
 
+
 def validate_binary_search_tree(root: list[int]) -> bool:
     """
     Validate Binary Search Tree.
@@ -31,6 +32,16 @@ def validate_binary_search_tree(root: list[int]) -> bool:
     Returns:
         bool: True if the tree is a valid BST, False otherwise
     """
-    # TODO: implement
-    pass
 
+    def validate(idx: int, low: float, high: float) -> bool:
+        if idx >= len(root) or root[idx] is None:
+            return True
+
+        if not (low < root[idx] < high):
+            return False
+
+        return validate(2 * idx + 1, low, root[idx]) and validate(
+            2 * idx + 2, root[idx], high
+        )
+
+    return validate(0, float("-inf"), float("inf"))
